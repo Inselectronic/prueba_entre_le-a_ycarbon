@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin - Pedidos</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>👨‍🍳 Panel de Cocina</h1>
+  </header>
+
+  <main>
+    <h2>Pedidos Pendientes</h2>
+    <div id="orders-container">
+      <!-- Los pedidos se cargarán desde localStorage -->
+    </div>
+  </main>
+
+  <script>
+    function loadOrders() {
+      const ordersContainer = document.getElementById('orders-container');
+      const orders = JSON.parse(localStorage.getItem('orders')) || [];
+      
+      if (orders.length === 0) {
+        ordersContainer.innerHTML = "<p>No hay pedidos pendientes.</p>";
+        return;
+      }
+
+      ordersContainer.innerHTML = '';
+      orders.forEach((order, index) => {
+        const orderDiv = document.createElement('div');
+        orderDiv.className = 'order';
+        orderDiv.innerHTML = `
+          <h3>Pedido #${index + 1}</h3>
+          <p><strong>Mesa:</strong> ${order.mesa || 'Anónimo'}</p>
+          <p><strong>Total:</strong> $${order.total}</p>
+          <ul>${order.items.map(i => `<li>${i.name} x${i.quantity}</li>`).join('')}</ul>
+          <button onclick="markAsDone(${index})">Enviar a cocina ✅</button>
+        `;
+        ordersContainer.appendChild(orderDiv);
+      });
+    }
+
+    function markAsDone(index) {
+      let orders = JSON.parse(localStorage.getItem('orders')) || [];
+      orders.splice(index, 1);
+      localStorage.setItem('orders', JSON.stringify(orders));
+      loadOrders();
+      alert('Pedido enviado a cocina');
+    }
+
+    // Actualizar cada 5 segundos
+    setInterval(loadOrders, 5000);
+    loadOrders();
+  </script>
+</body>
+</html>

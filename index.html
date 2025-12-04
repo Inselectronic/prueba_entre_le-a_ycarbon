@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Restaurante Delicias</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Fondo 3D -->
+  <div id="scene-container"></div>
+
+   <header>
+    <h1> Entre Leña y Carbón</h1>
+  </header>
+
+  <!-- index.html -->
+<main>
+  <h2>Menú del Restaurante</h2>
+
+  <!-- Botones de secciones -->
+  <div id="section-buttons">
+    <button onclick="renderMenu()">Todos</button>
+    <button onclick="renderMenu('entradas')">Entradas</button>
+    <button onclick="renderMenu('fast-food')">Fast Food</button>
+    <button onclick="renderMenu('niños')">Niños</button>
+    <button onclick="renderMenu('costillas')">Costillas al Barril</button>
+    <button onclick="renderMenu('arroz-moro')">Arroz Moro</button>
+    <button onclick="renderMenu('desayuno')">Desayunos</button>
+    <button onclick="renderMenu('alitas')">Alitas</button>
+    <button onclick="renderMenu('lomo')">Lomito</button>
+    <button onclick="renderMenu('ubre')">Ubre</button>
+    <button onclick="renderMenu('mariscos')">Mariscos</button>
+    <button onclick="renderMenu('carnes')">Carnes de Cerdo</button>
+    <button onclick="renderMenu('cortes')">Cortes Premium Angus Americana</button>
+    <button onclick="renderMenu('parrilla')">Parrilladas</button>
+    <button onclick="renderMenu('especial')">Especial a la espada</button>
+    <button onclick="renderMenu('fin')">Fin de semana</button>
+    <button onclick="renderMenu('bebidas')">Gaseosa y Bebidas</button>
+
+  </div>
+
+
+    <!-- Menú renderizado aquí -->
+    <div id="menu"></div>
+
+    <!-- Carrito -->
+    <div id="cart-summary">
+      <h3>Carrito (<span id="cart-count">0</span>)</h3>
+      <ul id="cart-items"></ul>
+      <p>Total: $<span id="cart-total">0.00</span></p>
+      <button id="checkout-btn">Enviar Pedido</button>
+    </div>
+  </main>
+
+  <!-- Three.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script>
+    // Fondo 3D elegante
+    document.addEventListener('DOMContentLoaded', () => {
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+      const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(window.devicePixelRatio);
+      document.getElementById('scene-container').appendChild(renderer.domElement);
+      scene.background = new THREE.Color(0x4E342E);
+      
+      const particlesGeometry = new THREE.BufferGeometry();
+      const particlesCount = 800;
+      const posArray = new Float32Array(particlesCount * 3);
+      for (let i = 0; i < particlesCount * 3; i++) {
+        posArray[i] = (Math.random() - 0.5) * 20;
+      }
+      particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+      const particlesMaterial = new THREE.PointsMaterial({
+        size: 0.05,
+        color: 0xD4AF37,
+        transparent: true,
+        opacity: 0.7
+      });
+      scene.add(new THREE.Points(particlesGeometry, particlesMaterial));
+      scene.add(new THREE.AmbientLight(0xD4AF37, 0.4));
+      
+      const pointLight = new THREE.PointLight(0xD4AF37, 0.8, 30);
+      pointLight.position.set(5, 5, 5);
+      scene.add(pointLight);
+      
+      camera.position.z = 5;
+      
+      const animate = () => {
+        requestAnimationFrame(animate);
+        pointLight.position.y = 5 + Math.sin(Date.now() * 0.001) * 0.5;
+        renderer.render(scene, camera);
+      };
+      animate();
+      
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+    });
+  </script>
+
+  <!-- Script principal -->
+  <script src="script.js"></script>
+</body>
+</html>
